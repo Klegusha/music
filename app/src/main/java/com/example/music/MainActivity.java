@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
         muzyka = MediaPlayer.create(this, R.raw.music1);
         RadioGroup radioGroup = findViewById(R.id.grupa1);
         radioGroup.setOnCheckedChangeListener((group, checkedId) ->{
+            //kazdy if sprawdza ktory radiobutton jest zaznaczony i wlacza piosenke z odpowiedniego pliku
             if(checkedId == R.id.utwor1){
                 if(muzyka != null){
                     muzyka.stop();
@@ -49,18 +50,21 @@ public class MainActivity extends AppCompatActivity {
     MediaPlayer muzyka;
 
 
+    //wlacza muzyke
     public void play(View view){
         muzyka.start();
     }
 
+    //zatrzymuje muzyke
     public void pause(View view){
         muzyka.pause();
     }
-
+    //zatrzymuje muzyke i wraca do 0 sekundy
     public void stop(View view){
         muzyka.pause();
         muzyka.seekTo(0);
     }
+    //wyczyszcza pamiec z muzyki
     @Override
     protected void onDestroy(){
         super.onDestroy();
